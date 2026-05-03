@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    height: 70vh;
+    background: url("your-bg.jpg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+.hero h1 {
+    font-size: 40px;
+}
+.hero button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: white;
+    color: black;
+}
+.navbar a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+/* SECTIONS */
+.section {
+    padding: 40px;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.card {
+    background: #222;
+    border-radius: 10px;
+    padding: 20px;
+    transition: 0.3s;
+}
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* CERTIFICATE */
+.cert-card img {
+    width: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* SCROLL */
+.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.6s;
+}
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* PROFILE */
+.profile-pic {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    margin-bottom: 15px;
+}
+
+.section img {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.section img:hover {
+    transform: scale(1.08);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div><b>Tejasvi Gupta</b></div>
+    <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <img src="pfp.jpeg" class="profile-pic">
+        <h1>Hi, I'm Tejasvi Gupta</h1>
+        <p>AI Student | Developer | Creative Thinker</p>
+
+        <button onclick="scrollToSection('projects')">View Projects</button>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section hidden">
+    <h2>About Me</h2>
+    <p>
+        I am Tejasvi Gupta, a first-year BTech student specializing in Artificial Intelligence. 
+        I am passionate about technology, problem-solving, and building creative solutions through code. 
+        Alongside my interest in AI and development, I have a strong creative side and enjoy drawing, 
+        which helps me think visually and approach problems from unique perspectives. 
+        I am continuously learning and exploring new technologies to grow both technically and creatively.
+    </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section hidden">
+    <h2>Skills</h2>
+    <div class="cards">
+        <div class="card">Sketching</div>
+        <div class="card">Python</div>
+        <div class="card">HTML & CSS</div>
+    </div>
+
+    <!-- Progress bar -->
+    <p>Python</p>
+    <div style="background:#444; width:100%;">
+        <div style="background:#00ffcc; width:70%; height:10px;"></div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section hidden">
+    <h2>Projects</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Calculator App</h3>
+            <p>Built using HTML, CSS, JavaScript</p>
+        </div>
+        <div class="card">
+            <h3>Student Management System</h3>
+            <p>Basic CRUD system project</p>
+        </div>
+    </div>
+</section>
+
+<!-- CURRENT -->
+<section class="section hidden">
+    <h2>Currently Working On</h2>
+    <p>Learning AI models and building web-based projects using JavaScript.</p>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates" class="section hidden">
+    <h2>Certificates</h2>
+    <div class="cards">
+
+        <div class="card cert-card">
+            <img src="RedHat(java).png" onclick="openCert(this.src)">
+            <p>RedHat – Course</p>
+        </div>
+
+        <div class="card cert-card">
+            <img src="RedHat(java).png" onclick="openCert(this.src)">
+            <p>Redhat(Java)</p>
+        </div>
+
+        <div class="card cert-card">
+            <img src="aws academy.png" onclick="openCert(this.src)">
+            <p>AWS Academy</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CREATIVE -->
+<section class="section hidden">
+    <h2>Creative Work</h2>
+    <p>I enjoy drawing, which enhances my creativity and design thinking.</p>
+
+    <a href="rukia.jpeg" target="_blank">
+        <img src="rukia.jpeg" width="200">
+    </a>
+
+    <a href="spiderman.jpeg" target="_blank">
+        <img src="spiderman.jpeg" width="200">
+    </a>
+
+    <a href="warr.jpeg" target="_blank">
+        <img src="warr.jpeg" width="200">
+    </a>
+
+    <a href="ino.jpeg" target="_blank">
+        <img src="ino.jpeg" width="200">
+    </a>
+    
+    <a href="itachi.jpeg" target="_blank">
+        <img src="itachi.jpeg" width="200">
+    </a>
+
+    <a href="krish.jpeg" target="_blank">
+        <img src="krish.jpeg" width="200">
+    </a>
+
+    <a href="giyu.jpeg" target="_blank">
+        <img src="giyu.jpeg" width="200">
+    </a>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section hidden">
+    <h2>Contact</h2>
+    <p>Email: guptatejasvi143@gmail.com</p>
+    <p>Contact no: +91 8269135201</p>
+
+    <a href="https://instagram.com/alone.invoid" target="_blank" class="insta-link">
+     Instagram
+    </a>
+
+    <p>
+        <a href="https://github.com/Akatsuki106coder" target="_blank">GitHub</a>
+    </p>
+
+    <a href="resume.pdf" download>
+        <button>Download Resume</button>
+    </a>
+</section>
+
+<!-- FOOTER -->
+<footer style="text-align:center; padding:20px;">
+    © 2026 Tejasvi Gupta
+</footer>
+
+<script>
+// SCROLL ANIMATION
+const elements = document.querySelectorAll(".hidden");
+
+function showOnScroll() {
+    const trigger = window.innerHeight * 0.8;
+
+    elements.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < trigger) {
+            el.classList.add("show");
+        }
+    });
+}
+
+window.addEventListener("scroll", showOnScroll);
+showOnScroll();
+
+// BUTTON SCROLL
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+}
+
+// OPEN CERTIFICATE
+function openCert(src) {
+    window.open(src, "_blank");
+}
+</script>
+
+</body>
+</html>
